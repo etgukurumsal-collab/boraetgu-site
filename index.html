@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bora Etgu</title>
+<meta name="description" content="Bora Etgu: Ankara Beytepe çevresinde emlak danışmanlığı, dijital araçlar ve projeler.">
+<link rel="icon" href="favicon.svg">
+<script>
+{ // Açık/koyu görünüm: önce ziyaretçinin seçimi, yoksa cihazın ayarı
+  let t; try { t = localStorage.getItem('tema'); } catch {}
+  document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik');
+}
+</script>
+<link rel="preload" as="image" href="medya/cimen.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body id="ust">
+
+<!-- ATMOSFER: sayfanın arkasında sabit duran fotoğraflar. Kaydırdıkça kum gibi dağılıp sonrakine geçer -->
+<div id="atmosfer" aria-hidden="true"><canvas id="kum"></canvas></div>
+
+<!-- MENÜ -->
+<nav class="menu" aria-label="Ana menü"><div class="ic">
+  <a class="ad" href="#ust">Bora Etgu</a>
+  <div id="menu-liste">
+    <a href="#hakkimda">Hakkımda</a><a href="#neler">Neler yapıyorum</a><a href="#isler">İşler</a><a href="#medya">Medya</a><a href="#defter">Defter</a><a href="#iletisim">İletişim</a>
+  </div>
+  <button id="tema-dugme" type="button">Gece</button>
+  <button id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu-liste">Menü</button>
+</div></nav>
+
+<!-- GİRİŞ -->
+<header><div class="sahne">
+  <!-- Arka plan videosu: Salih Sezgen, Pexels -->
+  <video id="arka" muted loop playsinline preload="none" poster="medya/cimen.webp" aria-hidden="true" tabindex="-1">
+    <source src="medya/cimen-telefon.mp4" type="video/mp4" media="(max-width:720px) and (orientation:portrait)">
+    <source src="medya/cimen.mp4" type="video/mp4">
+  </video>
+  <div class="huzme" aria-hidden="true"></div>
+  <div class="ic giris">
+    <div class="insa"><h1><span class="selam">Merhaba, ben</span> <span class="gizli">Bora Etgu</span></h1>
+      <!-- Ad, küçük bir vinçle tuğla tuğla inşa edilir -->
+      <svg class="isim" viewBox="0 0 1000 220" aria-hidden="true">
+        <defs>
+          <pattern id="tugla" width="56" height="28" patternUnits="userSpaceOnUse"><rect width="56" height="28" fill="#f6a04a"/><path d="M0 1h56M0 15h56M28 1v14M1 15v13M55 15v13" stroke="#b9532a" stroke-width="3"/></pattern>
+          <clipPath id="harf"><text x="10" y="182" textLength="770" lengthAdjust="spacingAndGlyphs" class="yazi">Bora Etgu</text></clipPath>
+        </defs>
+        <text x="10" y="182" textLength="770" lengthAdjust="spacingAndGlyphs" class="yazi iskele">Bora Etgu</text>
+        <g clip-path="url(#harf)"><rect class="tugla" x="0" y="0" width="800" height="220" fill="url(#tugla)"/></g>
+        <text x="10" y="182" textLength="770" lengthAdjust="spacingAndGlyphs" class="yazi son">Bora Etgu</text>
+        <g class="toz"><circle cx="120" cy="190" r="14"/><circle cx="330" cy="196" r="10"/><circle cx="520" cy="192" r="13"/><circle cx="700" cy="196" r="9"/></g>
+        <g class="vinc">
+          <path class="direk" d="M898 214V30h18v184M898 60l18 24M916 84l-18 24M898 108l18 24M916 132l-18 24M898 156l18 24M916 180l-18 24"/>
+          <path class="kol" d="M560 30h440M940 30v-22l-42 22M580 30l318-22"/>
+          <rect class="agirlik" x="966" y="32" width="30" height="22" rx="3"/>
+          <g class="araba"><rect x="772" y="26" width="26" height="10" rx="2"/><line class="halat" x1="785" y1="36" x2="785" y2="96"/><rect class="yuk" x="769" y="96" width="32" height="18" rx="2"/></g>
+        </g>
+      </svg>
+    </div>
+    <p>İşlerimi, projelerimi ve aklıma takılanları burada topluyorum.</p>
+    <div class="sira"><a class="btn" href="#isler">İşlerime bak</a><a class="btn cizgi" href="#iletisim">Bana yaz</a></div>
+  </div>
+  <button id="video-dugme" type="button">Videoyu durdur</button>
+</div></header>
+
+<main>
+  <!-- HAKKIMDA -->
+  <section id="hakkimda"><img class="yaprak" src="medya/yaprak.webp" width="1200" height="676" alt="" aria-hidden="true">
+    <div class="ic iki belir">
+    <div class="gorsel foto">
+      <img src="medya/bora.webp" width="1000" height="1080" loading="lazy" alt="Bora Etgu">
+    </div>
+    <div class="metin">
+      <h2>Hakkımda</h2>
+      <p>Merhaba, ben Bora Etgu. Ankara’da, Beytepe çevresinde emlak danışmanlığı yapıyorum; aynı zamanda dijital araçlar ve yapay zekayla kendi projelerimi geliştirmeyi seviyorum.</p>
+      <p>Sade, dürüst ve sonuç odaklı çalışırım; derdiniz ister bir ev, ister bir fikir olsun, birlikte netleştirip hayata geçirelim.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- NELER YAPIYORUM: arkadaki görsel sabit kalır, kutular üstünden kayar. Her kutu bir article -->
+  <section id="neler" class="gece"><div class="zemin"><img src="medya/neler.webp" width="1920" height="1080" fetchpriority="low" decoding="async" alt=""></div>
+    <div class="ic">
+      <div class="ust belir"><h2>Neler yapıyorum</h2></div>
+      <div class="kutular">
+        <article class="genis belir"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 7l18 16M11 20v21h26V20M20 41V29h8v12"/></svg><div><h3>Emlak danışmanlığı</h3><p>Beytepe çevresinde ev arayan, satan ve kiralayanlara açık ve dürüst bir yol arkadaşlığı.</p></div></article>
+        <article class="belir"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14 7 24l10 10M31 14l10 10-10 10M27 9l-6 30"/></svg><div><h3>Dijital araçlar</h3><p>Yapay zekayla geliştirdiğim, günlük işleri hızlandıran projeler.</p></div></article>
+        <article class="belir"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-11L32 8l8 8-21 21zM27 13l8 8"/></svg><div><h3>Yazılar</h3><p>Öğrendiklerimden kısa ve sade notlar.</p></div></article>
+        <article class="genis parlak belir"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l8 5"/></svg><div><h3>Şu an</h3><p>Bu siteyi kuruyor, yeni projelerimi burada toplamaya hazırlanıyorum.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- İŞLER: ahşap masada fotoğraf kartları. Kart eklemek için bir article kopyalanır -->
+  <section id="isler" class="ahsap"><div class="ic">
+    <div class="ust belir"><h2>İşler</h2></div>
+    <div class="isler">
+      <article class="genis belir">
+        <div class="gorsel"><img src="medya/yol.webp" width="1800" height="1000" loading="lazy" alt="Ormanın içinden kıvrılan yolun havadan görünüşü"></div>
+        <h3>Harita uygulaması</h3><p>Dağınık bilgileri tek bir harita üzerinde toplayan, kendi işim için yaptığım uygulama.</p>
+      </article>
+      <article class="belir">
+        <div class="gorsel"><img src="medya/taslak.webp" width="1100" height="825" loading="lazy" alt="Defterde bir web sitesinin elle çizilmiş taslağı"></div>
+        <h3>Bu site</h3><p>Sohbet ederek, parça parça kurduğum kişisel sayfam. Zamanla büyüyecek.</p>
+      </article>
+      <article class="belir">
+        <div class="gorsel"><svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 0h600v450H0z" fill="#c9f158"/><path d="M70 90h460a20 20 0 0 1 20 20v340H50V110a20 20 0 0 1 20-20z" fill="#fff"/>
+          <path d="M70 90h460a20 20 0 0 1 20 20v36H50v-36a20 20 0 0 1 20-20z" fill="#14532d"/><g fill="#c9f158"><circle cx="78" cy="118" r="8"/><circle cx="104" cy="118" r="8"/><circle cx="130" cy="118" r="8"/></g>
+          <path d="M80 176h130v90H80zm155 0h130v90H235zm155 0h130v90H390zM80 324h130v90H80zm155 0h130v90H235zm155 0h130v90H390z" fill="#2b8350"/>
+          <path d="M80 280h90v12H80zm155 0h110v12H235zm155 0h76v12h-76z" fill="#14532d"/>
+        </svg></div>
+        <h3>Tarayıcı eklentisi</h3><p>Uzun listeleri tek tek gezmek yerine hepsini bir ekranda gösteren küçük bir araç.</p>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- MEDYA: atmosferler yumuşak kenarlı bir perdede döner, eski görsel tozlanarak dağılır. Görsel eklemek için bir figure kopyalanır -->
+  <section id="medya" class="medya">
+    <div class="medya-zemin" id="medya-zemin" aria-hidden="true"></div>
+    <div class="ic">
+      <div class="ust belir"><h2>Medya</h2><p>Sitede kullandığım atmosferler. Her biri bir ruh hâli.</p></div>
+      <div class="perde belir" id="perde" role="region" aria-roledescription="slayt gösterisi" aria-label="Atmosferler">
+        <figure class="kare aktif" data-kucuk="medya/k-orman.webp"><img src="medya/orman.webp" width="1920" height="1080" alt="Güneş huzmelerinin süzüldüğü sisli bir orman açıklığı"><figcaption>Altın saatte orman</figcaption></figure>
+        <figure class="kare" data-kucuk="medya/k-gol.webp"><img src="medya/gol.webp" width="1920" height="1080" loading="lazy" alt="Tepelerle çevrili, sisli bir göl şafakta"><figcaption>Şafakta göl</figcaption></figure>
+        <figure class="kare" data-kucuk="medya/k-bugday.webp"><img src="medya/bugday.webp" width="1920" height="1080" loading="lazy" alt="Gün batımında rüzgârla eğilen buğday tarlası"><figcaption>Buğday tarlası</figcaption></figure>
+        <figure class="kare" data-kucuk="medya/k-gunbatimi.webp"><img src="medya/gunbatimi.webp" width="2000" height="1125" loading="lazy" alt="Gün batımında yeşil tepeler"><figcaption>Tepelerde gün batımı</figcaption></figure>
+        <figure class="kare" data-kucuk="medya/k-neler.webp"><img src="medya/neler.webp" width="1920" height="1080" loading="lazy" alt="Alacakaranlıkta sisli tepeler ve ışık çizgileri"><figcaption>Alacakaranlık</figcaption></figure>
+        <canvas id="toz" aria-hidden="true"></canvas>
+      </div>
+      <div class="kontrol">
+          <button type="button" id="onceki" aria-label="Önceki görsel">←</button>
+          <p id="sayac" aria-live="polite">1 / 5</p>
+          <button type="button" id="sonraki" aria-label="Sonraki görsel">→</button>
+          <button type="button" id="oynat">Durdur</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NASIL ÇALIŞIYORUM -->
+  <section id="nasil" class="manzara"><img src="medya/gunbatimi.webp" width="2000" height="1125" loading="lazy" alt="">
+    <div class="ic belir">
+      <h2>Önce anla, sonra sadeleştir.</h2>
+      <div class="adimlar">
+        <article><h3>Dinlerim</h3><p>Neye ihtiyaç olduğunu netleştirmeden başlamam.</p></article>
+        <article><h3>Denerim</h3><p>Küçük bir sürüm yapar, gerçek hayatta kullanırım.</p></article>
+        <article><h3>Sadeleştiririm</h3><p>İşe yaramayanı çıkarır, kalanı güzelleştiririm.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEFTER: yazı eklemek için bir article kopyalanır -->
+  <section id="defter"><div class="ic">
+    <div class="ust belir"><h2>Defter</h2><p class="not">Başlıklar öneri, yazılar henüz yazılmadı.</p></div>
+    <div class="liste belir">
+      <article><h3>Yeni bir işe başlamak</h3><p>İlk haftalarda öğrendiklerim ve baştan bilmek istediklerim.</p></article>
+      <article><h3>Kod bilmeden uygulama yapmak</h3><p>Bir fikri çalışan bir araca dönüştürürken neler yaşadım?</p></article>
+      <article><h3>Daha az, daha iyi</h3><p>Günü sadeleştirmek için denediğim küçük alışkanlıklar.</p></article>
+    </div>
+  </div></section>
+
+  <!-- YORUMLAR: gerçek yorum gelmeden yayına alınmayacak -->
+  <section id="yorumlar" class="ana"><div class="ic belir">
+    <div class="ust"><h2>Yorumlar</h2><p class="not">Yer tutucu. Buraya yalnız gerçek kişilerin izinli yorumları girecek.</p></div>
+    <div class="yorum">
+      <blockquote><p>Seninle çalışan birinin kendi sözleri burada duracak.</p><footer>Ad Soyad</footer></blockquote>
+      <blockquote><p>Kısa, gerçek ve izinli bir ikinci yorum burada duracak.</p><footer>Ad Soyad</footer></blockquote>
+    </div>
+  </div></section>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim" class="dolu"><div class="ic iki belir" style="align-items:start">
+    <div class="metin">
+      <h2>Bana yaz</h2>
+      <p>Bir fikrin, sorun ya da birlikte yapmak istediğin bir iş varsa yaz.</p>
+      <a id="wa" class="btn" href="#iletisim" hidden>WhatsApp’tan yaz</a>
+    </div>
+    <form id="form">
+      <label for="f-ad">Adın</label><input id="f-ad" name="ad" autocomplete="name" required>
+      <label for="f-mesaj">Mesajın</label><textarea id="f-mesaj" name="mesaj" rows="5" required></textarea>
+      <button class="btn" type="submit">Gönder</button>
+      <p id="durum" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<!-- ALT BİLGİ -->
+<footer class="alt"><div class="cimen" id="cimen" aria-hidden="true"></div><div class="ic">
+  <a class="ad" href="#ust">Bora Etgu</a><a href="#hakkimda">Hakkımda</a><a href="#isler">İşler</a><a href="#iletisim">İletişim</a>
+  <small>© 2026 Bora Etgu. Video: Salih Sezgen, Pexels. Fotoğraflar: Pexels.</small>
+</div></footer>
+
+<script>
+{
+  // WhatsApp numarası: başında 90 ile, boşluksuz. Boşken düğme gizli kalır, form göndermez.
+  const WHATSAPP = '';
+  const al = id => document.getElementById(id);
+  const kok = document.documentElement;
+
+  const tema = al('tema-dugme');
+  const temaYaz = () => { const koyu = kok.dataset.tema === 'koyu'; tema.textContent = koyu ? 'Gündüz' : 'Gece'; tema.setAttribute('aria-label', koyu ? 'Açık görünüme geç' : 'Koyu görünüme geç'); };
+  tema.addEventListener('click', () => {
+    kok.dataset.tema = kok.dataset.tema === 'koyu' ? 'acik' : 'koyu';
+    try { localStorage.setItem('tema', kok.dataset.tema); } catch {}
+    temaYaz();
+  });
+  temaYaz();
+
+  // MEDYA: yumuşak kenarlı perde, havada uçuşan toz ve tozlanarak geçiş
+  {
+    const perde = al('perde'), kareler = [...perde.querySelectorAll('.kare')], tuval = al('toz'), c = tuval.getContext('2d');
+    const zemin = al('medya-zemin'), sakinMi = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let sira = 0, oto = !sakinMi, gorunur = false, sayacZaman = 0, w = 0, h = 0, oran = 1, parcalar = [], gecisBas = 0;
+    const motlar = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, h: .2 + Math.random() * .6, f: Math.random() * 6 }));
+    const boyut = () => { oran = Math.min(devicePixelRatio || 1, 1.5); w = tuval.width = Math.round(perde.clientWidth * oran); h = tuval.height = Math.round(perde.clientHeight * oran); };
+    new ResizeObserver(boyut).observe(perde);
+    const zeminYaz = () => { zemin.style.backgroundImage = `url(${kareler[sira].dataset.kucuk})`; };
+
+    // Giden görselin piksellerini küçük toz kareciklerine çevirir
+    const tozla = img => {
+      if (!img.complete || !img.naturalWidth || !w) return;
+      const t = document.createElement('canvas'); t.width = w; t.height = h; const tc = t.getContext('2d');
+      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+      tc.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+      let veri; try { veri = tc.getImageData(0, 0, w, h).data; } catch { return; }
+      const a = Math.round((w < 700 ? 9 : 7) * oran); parcalar = [];
+      for (let y = 0; y < h; y += a) for (let x = 0; x < w; x += a) {
+        const i = (y * w + x) * 4;
+        parcalar.push({ x, y, a, c: `rgb(${veri[i]},${veri[i + 1]},${veri[i + 2]})`, vx: 1.2 + Math.random() * 2.4, vy: -.6 - Math.random() * 1.6, g: (x / w) * 650 + Math.random() * 260 });
+      }
+      gecisBas = performance.now();
+    };
+
+    const git = (yeni, elle) => {
+      yeni = (yeni + kareler.length) % kareler.length; if (yeni === sira) return;
+      const eski = kareler[sira];
+      if (!sakinMi) tozla(eski.querySelector('img'));
+      eski.classList.remove('aktif'); eski.classList.add('giden');
+      setTimeout(() => eski.classList.remove('giden'), 60);
+      sira = yeni; kareler[sira].classList.add('aktif'); zeminYaz();
+      al('sayac').textContent = `${sira + 1} / ${kareler.length}`;
+      if (elle) sayacZaman = performance.now();
+    };
+    al('onceki').addEventListener('click', () => git(sira - 1, true));
+    al('sonraki').addEventListener('click', () => git(sira + 1, true));
+    al('oynat').addEventListener('click', () => { oto = !oto; al('oynat').textContent = oto ? 'Durdur' : 'Oynat'; sayacZaman = performance.now(); });
+    perde.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') git(sira - 1, true); if (e.key === 'ArrowRight') git(sira + 1, true); });
+    al('oynat').textContent = oto ? 'Durdur' : 'Oynat';
+
+    const ciz = an => {
+      if (!gorunur) return;
+      c.clearRect(0, 0, w, h);
+      if (parcalar.length) {
+        const t = an - gecisBas; let kalan = 0;
+        for (const p of parcalar) {
+          const s = t - p.g;
+          if (s < 0) { c.globalAlpha = 1; c.fillStyle = p.c; c.fillRect(p.x, p.y, p.a, p.a); kalan++; continue; }
+          const o = 1 - s / 900; if (o <= 0) continue; kalan++;
+          c.globalAlpha = o; c.fillStyle = p.c;
+          const b = p.a * (1 - s / 1400);
+          c.fillRect(p.x + p.vx * s * .12 * oran, p.y + p.vy * s * .12 * oran + Math.sin((p.y + s) / 90) * 6, b, b);
+        }
+        if (!kalan) parcalar = [];
+      }
+      for (const m of motlar) {
+        m.y -= .00025 * m.h * 6; if (m.y < -.05) { m.y = 1.05; m.x = Math.random(); }
+        c.globalAlpha = .35 + .35 * Math.sin(an / 900 + m.f);
+        c.fillStyle = '#ffd98e'; c.beginPath(); c.arc((m.x + Math.sin(an / 4000 + m.f) * .02) * w, m.y * h, m.r * oran, 0, 7); c.fill();
+      }
+      c.globalAlpha = 1;
+      if (oto && !perde.matches(':hover') && an - sayacZaman > 6500) { sayacZaman = an; git(sira + 1); }
+      requestAnimationFrame(ciz);
+    };
+    zeminYaz();
+    new IntersectionObserver(g => { const once = gorunur; gorunur = g[0].isIntersecting; if (gorunur && !once) { sayacZaman = performance.now(); requestAnimationFrame(ciz); } }).observe(perde);
+  }
+
+  // ATMOSFER: kaydırma ilerledikçe arka plandaki fotoğraf değişir; eskisi ince kum taneleri hâlinde savrulur
+  {
+    const fotolar = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `medya/arka-${n}.webp`);
+    const kap = al('atmosfer'), kum = al('kum'), kc = kum.getContext('2d');
+    const sakinMi = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const resimler = fotolar.map((yol, i) => { const r = new Image(); r.decoding = 'async'; r.alt = ''; if (i === 0) { r.src = yol; r.className = 'aktif'; } kap.append(r); return r; });
+    addEventListener('load', () => resimler.forEach((r, i) => { if (!r.src) r.src = fotolar[i]; }));
+    // Tozlaşma yarım çözünürlükte, doğrudan piksel tamponuna çizilir: binlerce tane bile akıcı kalır
+    let aktif = 0, bas = 0, donuyor = false, bekliyor = false, w = 0, h = 0, tampon = null, resimV = null;
+    let px = new Float32Array(0), py = px, vx = px, vy = px, gec_ = px, renk = new Uint32Array(0);
+    const boyut = () => { w = kum.width = Math.ceil(innerWidth / 2); h = kum.height = Math.ceil(innerHeight / 2); resimV = kc.createImageData(w, h); tampon = new Uint32Array(resimV.data.buffer); };
+    boyut(); addEventListener('resize', boyut);
+
+    const dagit = img => {
+      if (!img.complete || !img.naturalWidth || !w) return;
+      const t = document.createElement('canvas'); t.width = w; t.height = h; const tc = t.getContext('2d');
+      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+      tc.drawImage(img, (w - iw) / 2, (h - ih) * .3, iw, ih);
+      let v; try { v = new Uint32Array(tc.getImageData(0, 0, w, h).data.buffer); } catch { return; }
+      const a = 2, n = Math.ceil(w / a) * Math.ceil(h / a);
+      px = new Float32Array(n); py = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n); gec_ = new Float32Array(n); renk = new Uint32Array(n);
+      let j = 0;
+      for (let y = 0; y < h; y += a) for (let x = 0; x < w; x += a, j++) {
+        px[j] = x; py[j] = y; renk[j] = v[y * w + x] & 0xffffff;
+        vx[j] = .025 + Math.random() * .06; vy[j] = -.01 - Math.random() * .035; gec_[j] = (y / h) * 500 + Math.random() * 350;
+      }
+      bas = performance.now();
+      if (!donuyor) { donuyor = true; requestAnimationFrame(ciz); }
+    };
+    const ciz = an => {
+      tampon.fill(0);
+      const t = an - bas, n = px.length; let kalan = 0;
+      for (let j = 0; j < n; j++) {
+        const s = t - gec_[j]; let x = px[j], y = py[j], o = 255;
+        if (s > 0) { o = 255 * (1 - s / 1100); if (o <= 0) continue; x += vx[j] * s + Math.sin((y + s * .02) / 9) * 2; y += vy[j] * s; }
+        kalan++;
+        const xi = x | 0, yi = y | 0;
+        if (xi < 0 || yi < 0 || xi >= w || yi >= h) continue;
+        tampon[yi * w + xi] = renk[j] | ((o | 0) << 24);
+      }
+      kc.putImageData(resimV, 0, 0);
+      if (kalan) requestAnimationFrame(ciz); else { donuyor = false; px = new Float32Array(0); kc.clearRect(0, 0, w, h); }
+    };    const gec = yeni => {
+      const eski = resimler[aktif];
+      if (!sakinMi) { dagit(eski); eski.style.transition = 'none'; }
+      eski.classList.remove('aktif');
+      requestAnimationFrame(() => { eski.style.transition = ''; });
+      aktif = yeni; resimler[aktif].classList.add('aktif');
+    };
+    const bak = () => {
+      bekliyor = false;
+      const boy = document.documentElement.scrollHeight - innerHeight;
+      const yeni = Math.min(fotolar.length - 1, Math.floor((boy > 0 ? scrollY / boy : 0) * fotolar.length));
+      if (yeni !== aktif) gec(yeni);
+    };
+    addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(bak); } }, { passive: true });
+  }
+
+  // Alt bilgideki çimenler: üç grup, her biri rüzgârda farklı sallanır
+  {
+    const ot = n => Array.from({ length: n }, () => { const x = Math.random() * 1200, h = 30 + Math.random() * 40, e = 3 + Math.random() * 4, k = (Math.random() - .5) * 26; return `<path d="M${x - e} 70Q${x + k / 2} ${70 - h / 2} ${x + k} ${70 - h}Q${x + k / 2 + 1} ${70 - h / 2} ${x + e} 70z"/>`; }).join('');
+    al('cimen').innerHTML = `<svg viewBox="0 0 1200 70" preserveAspectRatio="none"><g fill="#174024">${ot(70)}</g><g fill="#1f5230">${ot(60)}</g><g fill="#10301b">${ot(80)}</g></svg>`;
+  }
+
+  // Video sayfa açıldıktan sonra yüklenir; ekranda değilken durur
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const video = al('arka'), dugme = al('video-dugme');
+  let istek = !sakin, gorunur = true;
+  const uygula = () => { istek && gorunur ? video.play().catch(() => {}) : video.pause(); dugme.textContent = istek ? 'Videoyu durdur' : 'Videoyu oynat'; };
+  dugme.addEventListener('click', () => { istek = !istek; uygula(); });
+  const basla = () => { new IntersectionObserver(g => { gorunur = g[0].isIntersecting; uygula(); }).observe(video); };
+  document.readyState === 'complete' ? basla() : addEventListener('load', basla);
+
+  // Fareye özel: mıknatıslı düğmeler ve imleci izleyen halka
+  if (!sakin && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .3}px`; });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+    const halka = document.createElement('div');
+    halka.id = 'halka'; halka.setAttribute('aria-hidden', 'true'); document.body.append(halka);
+    let hx = 0, hy = 0, x = 0, y = 0, calisiyor = false;
+    const adim = () => {
+      x += (hx - x) * .2; y += (hy - y) * .2;
+      halka.style.transform = `translate(${x}px,${y}px)`;
+      calisiyor = Math.abs(hx - x) + Math.abs(hy - y) > .3;
+      if (calisiyor) requestAnimationFrame(adim);
+    };
+    addEventListener('pointermove', e => {
+      hx = e.clientX; hy = e.clientY;
+      if (!halka.classList.contains('acik')) { x = hx; y = hy; halka.classList.add('acik'); }
+      halka.classList.toggle('ustunde', !!e.target.closest('a,button'));
+      if (!calisiyor) { calisiyor = true; requestAnimationFrame(adim); }
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => halka.classList.remove('acik'));
+  }
+
+  const menu = al('menu-dugme'), liste = al('menu-liste');
+  const menuAc = acik => { liste.classList.toggle('acildi', acik); menu.setAttribute('aria-expanded', acik); menu.textContent = acik ? 'Kapat' : 'Menü'; };
+  menu.addEventListener('click', () => menuAc(!liste.classList.contains('acildi')));
+  liste.addEventListener('click', e => { if (e.target.closest('a')) menuAc(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && liste.classList.contains('acildi')) { menuAc(false); menu.focus(); } });
+
+  if (WHATSAPP) { al('wa').href = `https://wa.me/${WHATSAPP}`; al('wa').hidden = false; }
+  al('form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!WHATSAPP) { al('durum').textContent = 'Mesaj gönderilmedi. İletişim bilgisi eklenince bu form çalışacak.'; return; }
+    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Merhaba, ben ${al('f-ad').value}. ${al('f-mesaj').value}`)}`;
+  });
+}
+</script>
+</body>
+</html>
